@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>团队与导师带教反馈问卷</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f5f6fa; color: #1a1a1a; padding: 0; }
+.container { max-width: 640px; margin: 0 auto; }
+.header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 32px 24px; text-align: center; color: white; }
+.header .icon { font-size: 36px; margin-bottom: 10px; }
+.header h1 { font-size: 22px; font-weight: 700; }
+.header p { margin-top: 8px; opacity: 0.9; font-size: 14px; }
+.form-body { background: #fff; padding: 24px; padding-bottom: 40px; }
+.section { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #f0f0f0; }
+.section:last-of-type { border-bottom: none; margin-bottom: 0; }
+.section-title { font-size: 15px; color: #667eea; margin-bottom: 16px; font-weight: 600; }
+.question { margin-bottom: 18px; }
+.question-title { font-size: 13px; color: #444; margin-bottom: 10px; font-weight: 500; }
+.question-sub { font-size: 12px; color: #888; margin: -6px 0 10px 0; }
+input[type="text"], select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #e0e0e0; border-radius: 10px; font-size: 14px; outline: none; font-family: inherit; transition: border-color 0.2s; }
+input[type="text"]:focus, select:focus, textarea:focus { border-color: #667eea; }
+textarea { resize: vertical; min-height: 72px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { cursor: pointer; padding: 8px 14px; border: 1.5px solid #e0e0e0; border-radius: 20px; font-size: 13px; color: #555; transition: all 0.2s; user-select: none; background: transparent; }
+.tag.active { background: #667eea; color: white; border-color: #667eea; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { cursor: pointer; padding: 7px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 13px; color: #555; transition: all 0.15s; user-select: none; background: white; }
+.chip.active { background: #667eea; color: white; border-color: #667eea; }
+.stars { display: flex; gap: 4px; }
+.star { font-size: 26px; cursor: pointer; color: #ddd; transition: color 0.2s; line-height: 1; }
+.star.active { color: #f5a623; }
+.dim-block { padding: 16px; background: #f8f9ff; border-radius: 12px; margin-bottom: 14px; }
+.dim-block:last-child { margin-bottom: 0; }
+.dim-title { font-size: 13px; color: #444; font-weight: 600; margin-bottom: 6px; }
+.dim-sub { font-size: 12px; color: #888; margin-bottom: 10px; }
+.rating-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.rating-row .label { font-size: 12px; color: #888; white-space: nowrap; }
+.submit-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+.submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(102,126,234,0.5); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.footer-note { text-align: center; font-size: 12px; color: #aaa; margin-top: 14px; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+.modal-content { background: white; padding: 44px 32px; border-radius: 20px; text-align: center; max-width: 320px; margin: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-content .emoji { font-size: 56px; margin-bottom: 16px; }
+.modal-content h3 { font-size: 20px; margin-bottom: 6px; color: #1a1a1a; }
+.modal-content p { color: #666; font-size: 14px; margin-bottom: 24px; }
+.modal-btn { padding: 11px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+@media (max-width: 480px) {
+  .form-body { padding: 20px 16px; }
+  .header { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="icon">📋</div>
+    <h1>团队与导师带教反馈</h1>
+    <p>随便聊聊 · 没有对错 · 帮我们做得更好</p>
+  </div>
+
+  <div class="form-body">
+    <form id="surveyForm">
+
+      <!-- 第一块：基本信息 -->
+      <div class="section">
+        <div class="section-title">📌 先简单认识你一下</div>
+
+        <div class="question">
+          <div class="question-title">你在团队里主要做什么？</div>
+          <div class="chips">
+            <span class="chip" data-name="role" data-value="执行者">主要负责执行落地</span>
+            <span class="chip" data-name="role" data-value="执行兼统筹">执行之外也带带人/管管事</span>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-title">来这边多久了？</div>
+          <div class="chips">
+            <span class="chip" data-name="tenure" data-value="3个月以内">刚来，还在熟悉</span>
+            <span class="chip" data-name="tenure" data-value="3-6个月">3-6个月，上手了</span>
+            <span class="chip" data-name="tenure" data-value="6-12个月">半年到一年</span>
+            <span class="chip" data-name="tenure" data-value="1-2年">一年多了，算是老伙计</span>
+            <span class="chip" data-name="tenure" data-value="2-3年">2-3年，挺稳了</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二块：导师带教情况 -->
+      <div class="section">
+        <div class="section-title">👨‍🏫 聊聊和导师的相处</div>
+
+        <!-- 协作模式 -->
+        <div class="dim-block">
+          <div class="dim-title">📌 你们平时是怎么配合的？</div>
+          <div class="dim-sub">选一个最贴近你们实际工作状态的</div>
+          <div class="chips" style="flex-direction: column; align-items: stretch;">
+            <span class="chip" data-name="collab_mode" data-value="充分授权型" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="collab_mode" value="充分授权型" style="display:none">
+              <strong style="color: inherit;">🌱 充分授权型</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">导师很信任我，放手让我干，只在关键时候或过问我</span>
+            </span>
+            <span class="chip" data-name="collab_mode" data-value="指导协同型" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="collab_mode" value="指导协同型" style="display:none">
+              <strong style="color: inherit;">🤝 指导协同型</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">导师会一起参与，既给空间也会给建议，像搭档一样</span>
+            </span>
+            <span class="chip" data-name="collab_mode" data-value="密切跟进型" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="collab_mode" value="密切跟进型" style="display:none">
+              <strong style="color: inherit;">👀 密切跟进型</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">导师盯得比较紧，需要经常汇报进度和确认细节</span>
+            </span>
+            <span class="chip" data-name="collab_mode" data-value="微观管理型" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="collab_mode" value="微观管理型" style="display:none">
+              <strong style="color: inherit;">🔍 微观管理型</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">导师介入很多，有时会觉得被"管太细"，自主性不太够</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="dim-block">
+          <div class="dim-title">📌 岗位分工与权责划分</div>
+          <div class="dim-sub">平时工作中，你对自己该做什么、不该做什么，心里有数吗？</div>
+          <div class="chips">
+            <span class="chip" data-name="boundary" data-value="非常清楚">门儿清，知道该干啥</span>
+            <span class="chip" data-name="boundary" data-value="大致清楚">大概知道，偶尔确认一下</span>
+            <span class="chip" data-name="boundary" data-value="不太清楚">有时候拿不准，会去问问</span>
+            <span class="chip" data-name="boundary" data-value="完全不清楚">经常需要别人提醒才知道</span>
+          </div>
+          <div class="rating-row">
+            <span class="label">这块体验怎么样</span>
+            <div class="stars" data-rating="boundary"></div>
+            <input type="hidden" name="rate_boundary" value="0">
+          </div>
+        </div>
+
+        <div class="dim-block">
+          <div class="dim-title">📌 任务分配与指导</div>
+          <div class="dim-sub">导师给你布置任务时，你能一下子get到要做什么吗？</div>
+          <div class="chips">
+            <span class="chip" data-name="task_assign" data-value="非常明确">一说就懂，直接开干</span>
+            <span class="chip" data-name="task_assign" data-value="大致有">大概明白，偶尔多问一句</span>
+            <span class="chip" data-name="task_assign" data-value="比较模糊">有时候听完还是懵的</span>
+            <span class="chip" data-name="task_assign" data-value="完全没有">基本靠自己猜/问同事</span>
+          </div>
+          <div class="rating-row">
+            <span class="label">这块体验怎么样</span>
+            <div class="stars" data-rating="task"></div>
+            <input type="hidden" name="rate_task" value="0">
+          </div>
+        </div>
+
+        <div class="dim-block">
+          <div class="dim-title">📌 目标对齐</div>
+          <div class="dim-sub">导师会跟你聊清楚「这个月要做到什么」吗？</div>
+          <div class="chips">
+            <span class="chip" data-name="goal_align" data-value="经常对齐">会定期坐下来聊聊目标</span>
+            <span class="chip" data-name="goal_align" data-value="偶尔对齐">有事的时候会提一嘴</span>
+            <span class="chip" data-name="goal_align" data-value="很少对齐">主要靠我自己去理解</span>
+            <span class="chip" data-name="goal_align" data-value="从未对齐">还没专门聊过这个</span>
+          </div>
+          <div class="rating-row">
+            <span class="label">这块体验怎么样</span>
+            <div class="stars" data-rating="goal"></div>
+            <input type="hidden" name="rate_goal" value="0">
+          </div>
+        </div>
+
+        <div class="dim-block">
+          <div class="dim-title">📌 问题跟进与处理</div>
+          <div class="dim-sub">工作中卡壳了，找导师帮忙，一般是什么情况？</div>
+          <div class="chips">
+            <span class="chip" data-name="problem_handle" data-value="即时处理">马上就能找到人，很快解决</span>
+            <span class="chip" data-name="problem_handle" data-value="当天处理">当天能得到回复或指导</span>
+            <span class="chip" data-name="problem_handle" data-value="隔天或更久">有时要等一等，或者自己先顶着</span>
+            <span class="chip" data-name="problem_handle" data-value="很少处理">大部分时候需要自己想办法</span>
+          </div>
+          <div class="rating-row">
+            <span class="label">这块体验怎么样</span>
+            <div class="stars" data-rating="problem"></div>
+            <input type="hidden" name="rate_problem" value="0">
+          </div>
+        </div>
+
+        <div class="dim-block">
+          <div class="dim-title">📌 复盘与答疑</div>
+          <div class="dim-sub">做完一个项目或一段时间后，导师会跟你一起回顾总结吗？</div>
+          <div class="chips">
+            <span class="chip" data-name="review_qa" data-value="经常复盘">经常，会定期一起盘一盘</span>
+            <span class="chip" data-name="review_qa" data-value="偶尔复盘">偶尔，有问题时才会复盘</span>
+            <span class="chip" data-name="review_qa" data-value="很少复盘">很少，基本各忙各的</span>
+            <span class="chip" data-name="review_qa" data-value="从未复盘">还没一起复盘过</span>
+          </div>
+          <div class="rating-row">
+            <span class="label">这块体验怎么样</span>
+            <div class="stars" data-rating="review"></div>
+            <input type="hidden" name="rate_review" value="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三块：敢说敢问 -->
+      <div class="section">
+        <div class="section-title">💬 敢说敢问</div>
+
+        <div class="question">
+          <div class="question-title">平时工作里，你有不同想法时会直接说吗？还是心里默念"算了算了"？</div>
+          <div class="chips" style="flex-direction: column; align-items: stretch;">
+            <span class="chip" data-name="speak_up" data-value="想到就说" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="speak_up" value="想到就说" style="display:none">
+              <strong style="color: inherit;">🗣️ 想到就说</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">有不同意见直接提，反正大家都是为了把事情做好</span>
+            </span>
+            <span class="chip" data-name="speak_up" data-value="看场合说" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="speak_up" value="看场合说" style="display:none">
+              <strong style="color: inherit;">🤔 会先掂量一下</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">看场合、看方式，挑个合适的时机再开口</span>
+            </span>
+            <span class="chip" data-name="speak_up" data-value="心里嘀咕" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="speak_up" value="心里嘀咕" style="display:none">
+              <strong style="color: inherit;">😶 心里嘀咕但嘴上嗯嗯</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">内心戏很多，但表面风平浪静，多一事不如少一事</span>
+            </span>
+            <span class="chip" data-name="speak_up" data-value="基本不提" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
+              <input type="radio" name="speak_up" value="基本不提" style="display:none">
+              <strong style="color: inherit;">🙊 基本不主动提</strong><br>
+              <span style="font-size: 12px; opacity: 0.85;">怕说错话、怕被怼回来，还是听安排比较安全</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-title">如果上面选了后两项，是啥让你犹豫的？（选填，吐槽大会开始）</div>
+          <textarea name="speak_up_reason" rows="2" placeholder="比如：上次提了个想法被反问'你行你上'，我就沉默了..."></textarea>
+        </div>
+      </div>
+
+      <!-- 第四块：团队问题反馈 -->
+      <div class="section">
+        <div class="section-title">🚩 团队里有哪些让你头疼的事？（多选，没有就不选）</div>
+
+        <div class="question">
+          <div class="tags">
+            <span class="tag" data-name="team_issue" data-value="沟通不畅">信息传递有时不及时</span>
+            <span class="tag" data-name="team_issue" data-value="分工不明确">职责边界有时模糊</span>
+            <span class="tag" data-name="team_issue" data-value="流程繁琐">有些流程走起来费劲</span>
+            <span class="tag" data-name="team_issue" data-value="资源不足">手头的资源不太够用</span>
+            <span class="tag" data-name="team_issue" data-value="协作困难">跨人/跨部门协作有点难</span>
+            <span class="tag" data-name="team_issue" data-value="目标不清晰">团队目标有时不太清楚</span>
+            <span class="tag" data-name="team_issue" data-value="其他">还有其他想吐槽的</span>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-title">具体说说最让你头疼的一件事（选填）</div>
+          <input type="text" name="team_detail" placeholder="随便说说，比如最近遇到的一个具体场景...">
+        </div>
+      </div>
+
+      <!-- 第四块：个人发展与想法 -->
+      <div class="section">
+        <div class="section-title">🚀 聊聊你现在的状态（多选）</div>
+
+        <div class="question">
+          <div class="tags">
+            <span class="tag" data-name="feeling" data-value="很有成就感">工作有收获感，挺有劲</span>
+            <span class="tag" data-name="feeling" data-value="有成长空间">能感觉到自己在成长</span>
+            <span class="tag" data-name="feeling" data-value="有些迷茫">还在适应中，有点没方向</span>
+            <span class="tag" data-name="feeling" data-value="压力较大">最近事情多，有点累</span>
+            <span class="tag" data-name="feeling" data-value="想尝试新方向">想试试新的东西/方向</span>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-title">有什么想对我们说的？（选填，畅所欲言）</div>
+          <textarea name="dev_ideas" placeholder="比如：希望公司给你什么支持？对团队有什么小建议？或者单纯想吐槽也行..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">✅ 提交反馈</button>
+      <p class="footer-note">匿名提交 · 没有对错 · 仅用于内部改进</p>
+    </form>
+  </div>
+</div>
+
+<!-- 成功弹窗 -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div class="emoji">🎉</div>
+    <h3>收到！</h3>
+    <p>感谢你的真诚反馈，我们会认真看的。</p>
+    <button class="modal-btn" onclick="document.getElementById('successModal').style.display='none'">知道了</button>
+  </div>
+</div>
+
+<script>
+// ===================== 配置区：填入你的飞书 Webhook 地址 =====================
+const FEISHU_WEBHOOK_URL = '';
+// ==========================================================================
+
+// 初始化评分星星
+function initStars() {
+  document.querySelectorAll('.stars').forEach(function(container) {
+    const ratingType = container.dataset.rating;
+    container.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.textContent = '★';
+      star.style.fontSize = '22px';
+      star.style.cursor = 'pointer';
+      star.style.color = '#ddd';
+      star.style.transition = 'color 0.2s';
+      star.style.lineHeight = '1';
+      star.addEventListener('click', function() {
+        const siblings = container.querySelectorAll('.star');
+        siblings.forEach(function(s, idx) {
+          s.style.color = idx < i ? '#f5a623' : '#ddd';
+        });
+        const input = container.parentElement.querySelector('input[type="hidden"]');
+        if (input) input.value = i;
+      });
+      container.appendChild(star);
+    }
+  });
+}
+
+// 标签多选
+document.querySelectorAll('.tag').forEach(function(tag) {
+  tag.addEventListener('click', function() {
+    this.classList.toggle('active');
+  });
+});
+
+// 单选芯片
+document.querySelectorAll('.chip').forEach(function(chip) {
+  chip.addEventListener('click', function() {
+    const name = this.dataset.name;
+    document.querySelectorAll('.chip[data-name="' + name + '"]').forEach(function(c) {
+      c.classList.remove('active');
+    });
+    this.classList.add('active');
+  });
+});
+
+// 提交
+document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = '提交中...';
+
+  const formData = {
+    role: document.querySelector('.chip.active[data-name="role"]')?.dataset.value || '',
+    tenure: document.querySelector('.chip.active[data-name="tenure"]')?.dataset.value || '',
+    collab_mode: document.querySelector('.chip.active[data-name="collab_mode"]')?.dataset.value || '',
+    boundary: document.querySelector('.chip.active[data-name="boundary"]')?.dataset.value || '',
+    rate_boundary: document.querySelector('input[name="rate_boundary"]').value,
+    task_assign: document.querySelector('.chip.active[data-name="task_assign"]')?.dataset.value || '',
+    rate_task: document.querySelector('input[name="rate_task"]').value,
+    goal_align: document.querySelector('.chip.active[data-name="goal_align"]')?.dataset.value || '',
+    rate_goal: document.querySelector('input[name="rate_goal"]').value,
+    problem_handle: document.querySelector('.chip.active[data-name="problem_handle"]')?.dataset.value || '',
+    rate_problem: document.querySelector('input[name="rate_problem"]').value,
+    review_qa: document.querySelector('.chip.active[data-name="review_qa"]')?.dataset.value || '',
+    rate_review: document.querySelector('input[name="rate_review"]').value,
+    speak_up: document.querySelector('.chip.active[data-name="speak_up"]')?.dataset.value || '',
+    speak_up_reason: document.querySelector('textarea[name="speak_up_reason"]').value,
+    team_issues: Array.from(document.querySelectorAll('.tag.active[data-name="team_issue"]')).map(function(t) { return t.dataset.value; }).join('、'),
+    team_detail: document.querySelector('input[name="team_detail"]').value,
+    feelings: Array.from(document.querySelectorAll('.tag.active[data-name="feeling"]')).map(function(t) { return t.dataset.value; }).join('、'),
+    dev_ideas: document.querySelector('textarea[name="dev_ideas"]').value,
+    submit_time: new Date().toLocaleString('zh-CN')
+  };
+
+  if (!FEISHU_WEBHOOK_URL) {
+    console.log('【未配置飞书Webhook】Survey Data:', formData);
+    console.log('请配置 FEISHU_WEBHOOK_URL 后重新部署');
+    setTimeout(function() {
+      document.getElementById('successModal').style.display = 'flex';
+      btn.disabled = false;
+      btn.textContent = '✅ 提交反馈';
+      document.getElementById('surveyForm').reset();
+      document.querySelectorAll('.tag, .chip').forEach(function(el) { el.classList.remove('active'); });
+      document.querySelectorAll('.star').forEach(function(s) { s.style.color = '#ddd'; });
+      document.querySelectorAll('input[type="hidden"]').forEach(function(i) { i.value = '0'; });
+    }, 600);
+    return;
+  }
+
+  try {
+    const payload = {
+      fields: {
+        "角色": formData.role,
+        "入职时长": formData.tenure,
+        "协作模式": formData.collab_mode,
+        "职责边界清晰度": formData.boundary,
+        "职责边界满意度": Number(formData.rate_boundary) || 0,
+        "任务分配清晰度": formData.task_assign,
+        "任务分配满意度": Number(formData.rate_task) || 0,
+        "目标对齐频率": formData.goal_align,
+        "目标对齐满意度": Number(formData.rate_goal) || 0,
+        "问题处理速度": formData.problem_handle,
+        "问题处理满意度": Number(formData.rate_problem) || 0,
+        "复盘答疑频率": formData.review_qa,
+        "复盘答疑满意度": Number(formData.rate_review) || 0,
+        "敢说敢问": formData.speak_up,
+        "不敢说原因": formData.speak_up_reason,
+        "团队问题": formData.team_issues,
+        "问题描述": formData.team_detail,
+        "工作感受": formData.feelings,
+        "发展建议": formData.dev_ideas,
+        "提交时间": formData.submit_time
+      }
+    };
+
+    const res = await fetch(FEISHU_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error('飞书接口返回错误: ' + res.status);
+
+    document.getElementById('successModal').style.display = 'flex';
+    document.getElementById('surveyForm').reset();
+    document.querySelectorAll('.tag, .chip').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.star').forEach(function(s) { s.style.color = '#ddd'; });
+    document.querySelectorAll('input[type="hidden"]').forEach(function(i) { i.value = '0'; });
+
+  } catch (err) {
+    alert('提交失败：' + err.message + '\n请检查飞书 Webhook 地址是否正确');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✅ 提交反馈';
+  }
+});
+
+// 页面加载完成后初始化星星
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initStars);
+} else {
+  initStars();
+}
+</script>
+</body>
+</html>
