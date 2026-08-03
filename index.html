@@ -61,14 +61,26 @@ textarea { resize: vertical; min-height: 72px; }
     <h1>团队与导师带教反馈</h1>
     <p>随便聊聊 · 没有对错 · 帮我们做得更好</p>
   </div>
-
+  
   <div class="form-body">
     <form id="surveyForm">
-
+      
       <!-- 第一块：基本信息 -->
       <div class="section">
         <div class="section-title">📌 先简单认识你一下</div>
-
+        
+        <div class="question">
+          <div class="question-title">你的业务线是？</div>
+          <div class="chips">
+            <span class="chip" data-name="business_line" data-value="MS">MS</span>
+            <span class="chip" data-name="business_line" data-value="SEA">SEA</span>
+            <span class="chip" data-name="business_line" data-value="O2O">O2O</span>
+            <span class="chip" data-name="business_line" data-value="PP">PP</span>
+            <span class="chip" data-name="business_line" data-value="监控">监控</span>
+            <span class="chip" data-name="business_line" data-value="RR&SOCIAL">RR&SOCIAL</span>
+          </div>
+        </div>
+        
         <div class="question">
           <div class="question-title">你在团队里主要做什么？</div>
           <div class="chips">
@@ -76,7 +88,7 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="role" data-value="执行兼统筹">执行之外也带带人/管管事</span>
           </div>
         </div>
-
+        
         <div class="question">
           <div class="question-title">来这边多久了？</div>
           <div class="chips">
@@ -88,11 +100,11 @@ textarea { resize: vertical; min-height: 72px; }
           </div>
         </div>
       </div>
-
+      
       <!-- 第二块：导师带教情况 -->
       <div class="section">
         <div class="section-title">👨‍🏫 聊聊和导师的相处</div>
-
+        
         <!-- 协作模式 -->
         <div class="dim-block">
           <div class="dim-title">📌 你们平时是怎么配合的？</div>
@@ -120,7 +132,7 @@ textarea { resize: vertical; min-height: 72px; }
             </span>
           </div>
         </div>
-
+        
         <div class="dim-block">
           <div class="dim-title">📌 岗位分工与权责划分</div>
           <div class="dim-sub">平时工作中，你对自己该做什么、不该做什么，心里有数吗？</div>
@@ -136,7 +148,7 @@ textarea { resize: vertical; min-height: 72px; }
             <input type="hidden" name="rate_boundary" value="0">
           </div>
         </div>
-
+        
         <div class="dim-block">
           <div class="dim-title">📌 任务分配与指导</div>
           <div class="dim-sub">导师给你布置任务时，你能一下子get到要做什么吗？</div>
@@ -152,7 +164,7 @@ textarea { resize: vertical; min-height: 72px; }
             <input type="hidden" name="rate_task" value="0">
           </div>
         </div>
-
+        
         <div class="dim-block">
           <div class="dim-title">📌 目标对齐</div>
           <div class="dim-sub">导师会跟你聊清楚「这个月要做到什么」吗？</div>
@@ -168,7 +180,7 @@ textarea { resize: vertical; min-height: 72px; }
             <input type="hidden" name="rate_goal" value="0">
           </div>
         </div>
-
+        
         <div class="dim-block">
           <div class="dim-title">📌 问题跟进与处理</div>
           <div class="dim-sub">工作中卡壳了，找导师帮忙，一般是什么情况？</div>
@@ -184,7 +196,7 @@ textarea { resize: vertical; min-height: 72px; }
             <input type="hidden" name="rate_problem" value="0">
           </div>
         </div>
-
+        
         <div class="dim-block">
           <div class="dim-title">📌 复盘与答疑</div>
           <div class="dim-sub">做完一个项目或一段时间后，导师会跟你一起回顾总结吗？</div>
@@ -201,11 +213,11 @@ textarea { resize: vertical; min-height: 72px; }
           </div>
         </div>
       </div>
-
+      
       <!-- 第三块：敢说敢问 -->
       <div class="section">
         <div class="section-title">💬 敢说敢问</div>
-
+        
         <div class="question">
           <div class="question-title">平时工作里，你有不同想法时会直接说吗？还是心里默念"算了算了"？</div>
           <div class="chips" style="flex-direction: column; align-items: stretch;">
@@ -231,17 +243,17 @@ textarea { resize: vertical; min-height: 72px; }
             </span>
           </div>
         </div>
-
+        
         <div class="question">
           <div class="question-title">如果上面选了后两项，是啥让你犹豫的？（选填，吐槽大会开始）</div>
           <textarea name="speak_up_reason" rows="2" placeholder="比如：上次提了个想法被反问'你行你上'，我就沉默了..."></textarea>
         </div>
       </div>
-
+      
       <!-- 第四块：团队问题反馈 -->
       <div class="section">
         <div class="section-title">🚩 团队里有哪些让你头疼的事？（多选，没有就不选）</div>
-
+        
         <div class="question">
           <div class="tags">
             <span class="tag" data-name="team_issue" data-value="沟通不畅">信息传递有时不及时</span>
@@ -253,17 +265,17 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="tag" data-name="team_issue" data-value="其他">还有其他想吐槽的</span>
           </div>
         </div>
-
+        
         <div class="question">
           <div class="question-title">具体说说最让你头疼的一件事（选填）</div>
           <input type="text" name="team_detail" placeholder="随便说说，比如最近遇到的一个具体场景...">
         </div>
       </div>
-
-      <!-- 第四块：个人发展与想法 -->
+      
+      <!-- 第五块：个人发展与想法 -->
       <div class="section">
         <div class="section-title">🚀 聊聊你现在的状态（多选）</div>
-
+        
         <div class="question">
           <div class="tags">
             <span class="tag" data-name="feeling" data-value="很有成就感">工作有收获感，挺有劲</span>
@@ -273,13 +285,13 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="tag" data-name="feeling" data-value="想尝试新方向">想试试新的东西/方向</span>
           </div>
         </div>
-
+        
         <div class="question">
           <div class="question-title">有什么想对我们说的？（选填，畅所欲言）</div>
           <textarea name="dev_ideas" placeholder="比如：希望公司给你什么支持？对团队有什么小建议？或者单纯想吐槽也行..."></textarea>
         </div>
       </div>
-
+      
       <button type="submit" class="submit-btn">✅ 提交反馈</button>
       <p class="footer-note">匿名提交 · 没有对错 · 仅用于内部改进</p>
     </form>
@@ -298,13 +310,12 @@ textarea { resize: vertical; min-height: 72px; }
 
 <script>
 // ===================== 配置区：填入你的飞书 Webhook 地址 =====================
-const FEISHU_WEBHOOK_URL = '';
+const DATA_API_URL = '';
 // ==========================================================================
 
 // 初始化评分星星
 function initStars() {
   document.querySelectorAll('.stars').forEach(function(container) {
-    const ratingType = container.dataset.rating;
     container.innerHTML = '';
     for (let i = 1; i <= 5; i++) {
       const star = document.createElement('span');
@@ -352,8 +363,9 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
   const btn = this.querySelector('.submit-btn');
   btn.disabled = true;
   btn.textContent = '提交中...';
-
+  
   const formData = {
+    business_line: document.querySelector('.chip.active[data-name="business_line"]')?.dataset.value || '',
     role: document.querySelector('.chip.active[data-name="role"]')?.dataset.value || '',
     tenure: document.querySelector('.chip.active[data-name="tenure"]')?.dataset.value || '',
     collab_mode: document.querySelector('.chip.active[data-name="collab_mode"]')?.dataset.value || '',
@@ -375,10 +387,11 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
     dev_ideas: document.querySelector('textarea[name="dev_ideas"]').value,
     submit_time: new Date().toLocaleString('zh-CN')
   };
-
-  if (!FEISHU_WEBHOOK_URL) {
-    console.log('【未配置飞书Webhook】Survey Data:', formData);
-    console.log('请配置 FEISHU_WEBHOOK_URL 后重新部署');
+  
+  // 如果没有配置数据接收地址，只在控制台输出
+  if (!DATA_API_URL) {
+    console.log('【未配置数据接收地址】Survey Data:', formData);
+    console.log('请配置 DATA_API_URL 后重新部署');
     setTimeout(function() {
       document.getElementById('successModal').style.display = 'flex';
       btn.disabled = false;
@@ -390,49 +403,24 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
     }, 600);
     return;
   }
-
+  
   try {
-    const payload = {
-      fields: {
-        "角色": formData.role,
-        "入职时长": formData.tenure,
-        "协作模式": formData.collab_mode,
-        "职责边界清晰度": formData.boundary,
-        "职责边界满意度": Number(formData.rate_boundary) || 0,
-        "任务分配清晰度": formData.task_assign,
-        "任务分配满意度": Number(formData.rate_task) || 0,
-        "目标对齐频率": formData.goal_align,
-        "目标对齐满意度": Number(formData.rate_goal) || 0,
-        "问题处理速度": formData.problem_handle,
-        "问题处理满意度": Number(formData.rate_problem) || 0,
-        "复盘答疑频率": formData.review_qa,
-        "复盘答疑满意度": Number(formData.rate_review) || 0,
-        "敢说敢问": formData.speak_up,
-        "不敢说原因": formData.speak_up_reason,
-        "团队问题": formData.team_issues,
-        "问题描述": formData.team_detail,
-        "工作感受": formData.feelings,
-        "发展建议": formData.dev_ideas,
-        "提交时间": formData.submit_time
-      }
-    };
-
-    const res = await fetch(FEISHU_WEBHOOK_URL, {
+    const res = await fetch(DATA_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(formData)
     });
-
-    if (!res.ok) throw new Error('飞书接口返回错误: ' + res.status);
-
+    
+    if (!res.ok) throw new Error('接口返回错误: ' + res.status);
+    
     document.getElementById('successModal').style.display = 'flex';
     document.getElementById('surveyForm').reset();
     document.querySelectorAll('.tag, .chip').forEach(function(el) { el.classList.remove('active'); });
     document.querySelectorAll('.star').forEach(function(s) { s.style.color = '#ddd'; });
     document.querySelectorAll('input[type="hidden"]').forEach(function(i) { i.value = '0'; });
-
+    
   } catch (err) {
-    alert('提交失败：' + err.message + '\n请检查飞书 Webhook 地址是否正确');
+    alert('提交失败：' + err.message + '\n请检查数据接收地址是否正确');
     console.error(err);
   } finally {
     btn.disabled = false;
