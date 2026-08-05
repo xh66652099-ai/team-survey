@@ -54,19 +54,6 @@ textarea { resize: vertical; min-height: 72px; }
 }
 </style>
 <script src="https://imgcache.qq.com/qcloud/tcbjs/1.12.2/tcb.js"></script>
-<script>
-  const app = tcb.init({
-  env: 'alpha-fire-d4gdfupbx03599a58'
-});
-const db = app.database();
-
-// 匿名登录（页面加载时自动执行）
-app.auth().signInAnonymously().then(() => {
-  console.log('匿名登录成功');
-}).catch(err => {
-  console.error('匿名登录失败', err);
-});
-</script>
 </head>
 <body>
 <div class="container">
@@ -323,6 +310,44 @@ app.auth().signInAnonymously().then(() => {
 </div>
 
 <script>
+// ===================== CloudBase 初始化 =====================
+let db = null;
+let cloudbaseReady = false;
+
+function initCloudBase() {
+  if (typeof tcb === 'undefined') {
+    console.error('[CloudBase] SDK 未加载，请检查网络或刷新页面');
+    return false;
+  }
+  try {
+    const app = tcb.init({
+      env: 'alpha-fire-d4gdfupbx03599a58'
+    });
+    db = app.database();
+    // 匿名登录
+    app.auth().signInAnonymously().then(function() {
+      console.log('[CloudBase] 匿名登录成功');
+      cloudbaseReady = true;
+    }).catch(function(err) {
+      console.error('[CloudBase] 匿名登录失败', err);
+      // 匿名登录失败也继续，可能权限已设为开放
+      cloudbaseReady = true;
+    });
+    return true;
+  } catch (err) {
+    console.error('[CloudBase] 初始化失败', err);
+    return false;
+  }
+}
+
+// 页面加载完成后初始化
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCloudBase);
+} else {
+  initCloudBase();
+}
+// =========================================================
+
 // 初始化评分星星
 function initStars() {
   document.querySelectorAll('.stars').forEach(function(container) {
@@ -374,6 +399,14 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
   btn.disabled = true;
   btn.textContent = '提交中...';
 
+  // 检查 CloudBase 是否就绪
+  if (!db) {
+    alert('数据库未初始化，请刷新页面重试\n如果多次失败，可能是公司网络拦截了腾讯 CDN');
+    btn.disabled = false;
+    btn.textContent = '✅ 提交反馈';
+    return;
+  }
+
   const formData = {
     business_line: document.querySelector('.chip.active[data-name="business_line"]')?.dataset.value || '',
     role: document.querySelector('.chip.active[data-name="role"]')?.dataset.value || '',
@@ -408,7 +441,7 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
     document.querySelectorAll('input[type="hidden"]').forEach(function(i) { i.value = '0'; });
 
   } catch (err) {
-    alert('提交失败：' + err.message + '\n请检查数据库权限是否设为"所有用户可读可写"');
+    alert('提交失败：' + err.message);
     console.error(err);
   } finally {
     btn.disabled = false;
