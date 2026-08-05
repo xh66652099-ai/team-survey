@@ -56,9 +56,16 @@ textarea { resize: vertical; min-height: 72px; }
 <script src="https://imgcache.qq.com/qcloud/tcbjs/1.12.2/tcb.js"></script>
 <script>
   const app = tcb.init({
-    env: 'alpha-fire-d4gdfupbx03599a58'
-  });
-  const db = app.database();
+  env: 'alpha-fire-d4gdfupbx03599a58'
+});
+const db = app.database();
+
+// 匿名登录（页面加载时自动执行）
+app.auth().signInAnonymously().then(() => {
+  console.log('匿名登录成功');
+}).catch(err => {
+  console.error('匿名登录失败', err);
+});
 </script>
 </head>
 <body>
