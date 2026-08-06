@@ -48,12 +48,24 @@ textarea { resize: vertical; min-height: 72px; }
 .modal-content h3 { font-size: 20px; margin-bottom: 6px; color: #1a1a1a; }
 .modal-content p { color: #666; font-size: 14px; margin-bottom: 24px; }
 .modal-btn { padding: 11px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+/* 必填验证样式 */
+.required-mark { color: #ff4d4f; margin-left: 2px; }
+.question.error .question-title { color: #ff4d4f; }
+.question.error .tags, .question.error .chips { animation: shake 0.4s ease; }
+.dim-block.error { border: 1.5px solid #ff4d4f; animation: shake 0.4s ease; }
+.rating-row.error .label { color: #ff4d4f; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* 错误提示条 */
+.error-bar { display: none; background: #fff2f0; border: 1px solid #ffccc7; color: #ff4d4f; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 20px; line-height: 1.6; }
+.error-bar.show { display: block; }
+
 @media (max-width: 480px) {
   .form-body { padding: 20px 16px; }
   .header { padding: 24px 16px; }
 }
 </style>
-<script src="https://imgcache.qq.com/qcloud/tcbjs/1.12.2/tcb.js"></script>
 </head>
 <body>
 <div class="container">
@@ -64,14 +76,17 @@ textarea { resize: vertical; min-height: 72px; }
   </div>
 
   <div class="form-body">
+    <!-- 错误提示条 -->
+    <div class="error-bar" id="errorBar"></div>
+
     <form id="surveyForm">
 
       <!-- 第一块：基本信息 -->
-      <div class="section">
+      <div class="section" id="sec-basic">
         <div class="section-title">📌 先简单认识你一下</div>
 
-        <div class="question">
-          <div class="question-title">你的业务线是？</div>
+        <div class="question" data-required="true" data-name="business_line">
+          <div class="question-title">你的业务线是？<span class="required-mark">*</span></div>
           <div class="chips">
             <span class="chip" data-name="business_line" data-value="MS">MS</span>
             <span class="chip" data-name="business_line" data-value="SEA">SEA</span>
@@ -82,16 +97,16 @@ textarea { resize: vertical; min-height: 72px; }
           </div>
         </div>
 
-        <div class="question">
-          <div class="question-title">你在团队里主要做什么？</div>
+        <div class="question" data-required="true" data-name="role">
+          <div class="question-title">你在团队里主要做什么？<span class="required-mark">*</span></div>
           <div class="chips">
             <span class="chip" data-name="role" data-value="执行者">主要负责执行落地</span>
             <span class="chip" data-name="role" data-value="执行兼统筹">执行之外也带带人/管管事</span>
           </div>
         </div>
 
-        <div class="question">
-          <div class="question-title">来这边多久了？</div>
+        <div class="question" data-required="true" data-name="tenure">
+          <div class="question-title">来这边多久了？<span class="required-mark">*</span></div>
           <div class="chips">
             <span class="chip" data-name="tenure" data-value="3个月以内">刚来，还在熟悉</span>
             <span class="chip" data-name="tenure" data-value="3-6个月">3-6个月，上手了</span>
@@ -103,12 +118,11 @@ textarea { resize: vertical; min-height: 72px; }
       </div>
 
       <!-- 第二块：导师带教情况 -->
-      <div class="section">
+      <div class="section" id="sec-mentor">
         <div class="section-title">👨‍🏫 聊聊和导师的相处</div>
 
-        <!-- 协作模式 -->
-        <div class="dim-block">
-          <div class="dim-title">📌 你们平时是怎么配合的？</div>
+        <div class="dim-block" data-required="true" data-name="collab_mode">
+          <div class="dim-title">📌 你们平时是怎么配合的？<span class="required-mark">*</span></div>
           <div class="dim-sub">选一个最贴近你们实际工作状态的</div>
           <div class="chips" style="flex-direction: column; align-items: stretch;">
             <span class="chip" data-name="collab_mode" data-value="充分授权型" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
@@ -134,8 +148,8 @@ textarea { resize: vertical; min-height: 72px; }
           </div>
         </div>
 
-        <div class="dim-block">
-          <div class="dim-title">📌 岗位分工与权责划分</div>
+        <div class="dim-block" data-required="true" data-name="boundary">
+          <div class="dim-title">📌 岗位分工与权责划分<span class="required-mark">*</span></div>
           <div class="dim-sub">平时工作中，你对自己该做什么、不该做什么，心里有数吗？</div>
           <div class="chips">
             <span class="chip" data-name="boundary" data-value="非常清楚">门儿清，知道该干啥</span>
@@ -143,15 +157,15 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="boundary" data-value="不太清楚">有时候拿不准，会去问问</span>
             <span class="chip" data-name="boundary" data-value="完全不清楚">经常需要别人提醒才知道</span>
           </div>
-          <div class="rating-row">
-            <span class="label">这块体验怎么样</span>
+          <div class="rating-row" data-rate-name="rate_boundary">
+            <span class="label">这块体验怎么样<span class="required-mark">*</span></span>
             <div class="stars" data-rating="boundary"></div>
             <input type="hidden" name="rate_boundary" value="0">
           </div>
         </div>
 
-        <div class="dim-block">
-          <div class="dim-title">📌 任务分配与指导</div>
+        <div class="dim-block" data-required="true" data-name="task_assign">
+          <div class="dim-title">📌 任务分配与指导<span class="required-mark">*</span></div>
           <div class="dim-sub">导师给你布置任务时，你能一下子get到要做什么吗？</div>
           <div class="chips">
             <span class="chip" data-name="task_assign" data-value="非常明确">一说就懂，直接开干</span>
@@ -159,15 +173,15 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="task_assign" data-value="比较模糊">有时候听完还是懵的</span>
             <span class="chip" data-name="task_assign" data-value="完全没有">基本靠自己猜/问同事</span>
           </div>
-          <div class="rating-row">
-            <span class="label">这块体验怎么样</span>
+          <div class="rating-row" data-rate-name="rate_task">
+            <span class="label">这块体验怎么样<span class="required-mark">*</span></span>
             <div class="stars" data-rating="task"></div>
             <input type="hidden" name="rate_task" value="0">
           </div>
         </div>
 
-        <div class="dim-block">
-          <div class="dim-title">📌 目标对齐</div>
+        <div class="dim-block" data-required="true" data-name="goal_align">
+          <div class="dim-title">📌 目标对齐<span class="required-mark">*</span></div>
           <div class="dim-sub">导师会跟你聊清楚「这个月要做到什么」吗？</div>
           <div class="chips">
             <span class="chip" data-name="goal_align" data-value="经常对齐">会定期坐下来聊聊目标</span>
@@ -175,15 +189,15 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="goal_align" data-value="很少对齐">主要靠我自己去理解</span>
             <span class="chip" data-name="goal_align" data-value="从未对齐">还没专门聊过这个</span>
           </div>
-          <div class="rating-row">
-            <span class="label">这块体验怎么样</span>
+          <div class="rating-row" data-rate-name="rate_goal">
+            <span class="label">这块体验怎么样<span class="required-mark">*</span></span>
             <div class="stars" data-rating="goal"></div>
             <input type="hidden" name="rate_goal" value="0">
           </div>
         </div>
 
-        <div class="dim-block">
-          <div class="dim-title">📌 问题跟进与处理</div>
+        <div class="dim-block" data-required="true" data-name="problem_handle">
+          <div class="dim-title">📌 问题跟进与处理<span class="required-mark">*</span></div>
           <div class="dim-sub">工作中卡壳了，找导师帮忙，一般是什么情况？</div>
           <div class="chips">
             <span class="chip" data-name="problem_handle" data-value="即时处理">马上就能找到人，很快解决</span>
@@ -191,15 +205,15 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="problem_handle" data-value="隔天或更久">有时要等一等，或者自己先顶着</span>
             <span class="chip" data-name="problem_handle" data-value="很少处理">大部分时候需要自己想办法</span>
           </div>
-          <div class="rating-row">
-            <span class="label">这块体验怎么样</span>
+          <div class="rating-row" data-rate-name="rate_problem">
+            <span class="label">这块体验怎么样<span class="required-mark">*</span></span>
             <div class="stars" data-rating="problem"></div>
             <input type="hidden" name="rate_problem" value="0">
           </div>
         </div>
 
-        <div class="dim-block">
-          <div class="dim-title">📌 复盘与答疑</div>
+        <div class="dim-block" data-required="true" data-name="review_qa">
+          <div class="dim-title">📌 复盘与答疑<span class="required-mark">*</span></div>
           <div class="dim-sub">做完一个项目或一段时间后，导师会跟你一起回顾总结吗？</div>
           <div class="chips">
             <span class="chip" data-name="review_qa" data-value="经常复盘">经常，会定期一起盘一盘</span>
@@ -207,8 +221,8 @@ textarea { resize: vertical; min-height: 72px; }
             <span class="chip" data-name="review_qa" data-value="很少复盘">很少，基本各忙各的</span>
             <span class="chip" data-name="review_qa" data-value="从未复盘">还没一起复盘过</span>
           </div>
-          <div class="rating-row">
-            <span class="label">这块体验怎么样</span>
+          <div class="rating-row" data-rate-name="rate_review">
+            <span class="label">这块体验怎么样<span class="required-mark">*</span></span>
             <div class="stars" data-rating="review"></div>
             <input type="hidden" name="rate_review" value="0">
           </div>
@@ -216,11 +230,11 @@ textarea { resize: vertical; min-height: 72px; }
       </div>
 
       <!-- 第三块：敢说敢问 -->
-      <div class="section">
+      <div class="section" id="sec-speak">
         <div class="section-title">💬 敢说敢问</div>
 
-        <div class="question">
-          <div class="question-title">平时工作里，你有不同想法时会直接说吗？还是心里默念"算了算了"？</div>
+        <div class="question" data-required="true" data-name="speak_up">
+          <div class="question-title">平时工作里，你有不同想法时会直接说吗？还是心里默念"算了算了"？<span class="required-mark">*</span></div>
           <div class="chips" style="flex-direction: column; align-items: stretch;">
             <span class="chip" data-name="speak_up" data-value="想到就说" style="text-align: left; padding: 10px 14px; line-height: 1.5;">
               <input type="radio" name="speak_up" value="想到就说" style="display:none">
@@ -252,10 +266,11 @@ textarea { resize: vertical; min-height: 72px; }
       </div>
 
       <!-- 第四块：团队问题反馈 -->
-      <div class="section">
+      <div class="section" id="sec-team">
         <div class="section-title">🚩 团队里有哪些让你头疼的事？（多选，没有就不选）</div>
 
-        <div class="question">
+        <div class="question" data-required="true" data-name="team_issues">
+          <div class="question-title">请至少选择一项<span class="required-mark">*</span></div>
           <div class="tags">
             <span class="tag" data-name="team_issue" data-value="沟通不畅">信息传递有时不及时</span>
             <span class="tag" data-name="team_issue" data-value="分工不明确">职责边界有时模糊</span>
@@ -274,10 +289,11 @@ textarea { resize: vertical; min-height: 72px; }
       </div>
 
       <!-- 第五块：个人发展与想法 -->
-      <div class="section">
+      <div class="section" id="sec-feeling">
         <div class="section-title">🚀 聊聊你现在的状态（多选）</div>
 
-        <div class="question">
+        <div class="question" data-required="true" data-name="feelings">
+          <div class="question-title">请至少选择一项<span class="required-mark">*</span></div>
           <div class="tags">
             <span class="tag" data-name="feeling" data-value="很有成就感">工作有收获感，挺有劲</span>
             <span class="tag" data-name="feeling" data-value="有成长空间">能感觉到自己在成长</span>
@@ -310,43 +326,88 @@ textarea { resize: vertical; min-height: 72px; }
 </div>
 
 <script>
-// ===================== CloudBase 初始化 =====================
-let db = null;
-let cloudbaseReady = false;
+// ===================== 配置区：改成你的飞书 Webhook =====================
+// 1. 去飞书群设置 -> 群机器人 -> 添加机器人 -> 自定义机器人 -> 复制 Webhook 地址
+// 2. 把下面的 URL 替换掉
+const FEISHU_WEBHOOK_URL = 'https://yimiandata.feishu.cn/base/automation/webhook/event/R32MakSlLwX9sZhpZdTclwpknRb';
 
-function initCloudBase() {
-  if (typeof tcb === 'undefined') {
-    console.error('[CloudBase] SDK 未加载，请检查网络或刷新页面');
-    return false;
-  }
-  try {
-    const app = tcb.init({
-      env: 'alpha-fire-d4gdfupbx03599a58'
-    });
-    db = app.database();
-    // 匿名登录
-    app.auth().signInAnonymously().then(function() {
-      console.log('[CloudBase] 匿名登录成功');
-      cloudbaseReady = true;
-    }).catch(function(err) {
-      console.error('[CloudBase] 匿名登录失败', err);
-      // 匿名登录失败也继续，可能权限已设为开放
-      cloudbaseReady = true;
-    });
-    return true;
-  } catch (err) {
-    console.error('[CloudBase] 初始化失败', err);
-    return false;
-  }
+// 如果要同时保留本地备份，设为 true
+const ALSO_SAVE_LOCAL = true;
+// =======================================================================
+
+function sendToFeishu(data) {
+  // 构造飞书文本消息（简单稳定，不容易格式出错）
+  // 如果你想用卡片消息，看下面的注释部分
+  const payload = {
+    msg_type: 'text',
+    content: {
+      text: `📋 团队反馈问卷新提交\n\n` +
+            `业务线：${data.business_line}\n` +
+            `角色：${data.role}\n` +
+            `工龄：${data.tenure}\n\n` +
+            `👨‍🏫 导师带教\n` +
+            `协作模式：${data.collab_mode}\n` +
+            `权责划分：${data.boundary}（${data.rate_boundary}⭐）\n` +
+            `任务分配：${data.task_assign}（${data.rate_task}⭐）\n` +
+            `目标对齐：${data.goal_align}（${data.rate_goal}⭐）\n` +
+            `问题处理：${data.problem_handle}（${data.rate_problem}⭐）\n` +
+            `复盘答疑：${data.review_qa}（${data.rate_review}⭐）\n\n` +
+            `💬 敢说敢问：${data.speak_up}\n` +
+            `犹豫原因：${data.speak_up_reason || '无'}\n\n` +
+            `🚩 团队问题：${data.team_issues || '无'}\n` +
+            `详情：${data.team_detail || '无'}\n\n` +
+            `🚀 个人状态：${data.feelings || '无'}\n` +
+            `建议：${data.dev_ideas || '无'}\n\n` +
+            `⏰ 提交时间：${data.submit_time}`
+    }
+  };
+
+  /* 
+  // ===== 如果你想用更漂亮的卡片消息，把上面那段注释掉，用下面这段 =====
+  const payload = {
+    msg_type: 'interactive',
+    card: {
+      config: { wide_screen_mode: true },
+      header: {
+        title: { tag: 'plain_text', content: '📋 团队反馈问卷新提交' },
+        template: 'purple'
+      },
+      elements: [
+        { tag: 'div', text: { tag: 'lark_md', content: `**业务线：** ${data.business_line} | **角色：** ${data.role} | **工龄：** ${data.tenure}` } },
+        { tag: 'hr' },
+        { tag: 'div', text: { tag: 'lark_md', content: `**👨‍🏫 协作模式：** ${data.collab_mode}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**权责划分：** ${data.boundary} ${'⭐'.repeat(data.rate_boundary)}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**任务分配：** ${data.task_assign} ${'⭐'.repeat(data.rate_task)}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**目标对齐：** ${data.goal_align} ${'⭐'.repeat(data.rate_goal)}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**问题处理：** ${data.problem_handle} ${'⭐'.repeat(data.rate_problem)}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**复盘答疑：** ${data.review_qa} ${'⭐'.repeat(data.rate_review)}` } },
+        { tag: 'hr' },
+        { tag: 'div', text: { tag: 'lark_md', content: `**💬 敢说敢问：** ${data.speak_up}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**🚩 团队问题：** ${data.team_issues || '无'}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**🚀 个人状态：** ${data.feelings || '无'}` } },
+        { tag: 'div', text: { tag: 'lark_md', content: `**建议：** ${data.dev_ideas || '无'}` } },
+        { tag: 'note', elements: [{ tag: 'plain_text', content: `提交时间：${data.submit_time}` }] }
+      ]
+    }
+  };
+  // =====================================================================
+  */
+
+  return fetch(FEISHU_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
 }
 
-// 页面加载完成后初始化
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCloudBase);
-} else {
-  initCloudBase();
+// ===================== 本地存储（可选） =====================
+const STORAGE_KEY = 'survey_data_v1';
+
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
 }
-// =========================================================
+function saveData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+// ===========================================================
 
 // 初始化评分星星
 function initStars() {
@@ -363,11 +424,13 @@ function initStars() {
       star.style.lineHeight = '1';
       star.addEventListener('click', function() {
         const siblings = container.querySelectorAll('.star');
-        siblings.forEach(function(s, idx) {
-          s.style.color = idx < i ? '#f5a623' : '#ddd';
-        });
+        siblings.forEach(function(s, idx) { s.style.color = idx < i ? '#f5a623' : '#ddd'; });
         const input = container.parentElement.querySelector('input[type="hidden"]');
         if (input) input.value = i;
+        const row = container.closest('.rating-row');
+        if (row) row.classList.remove('error');
+        const block = container.closest('.dim-block');
+        if (block) block.classList.remove('error');
       });
       container.appendChild(star);
     }
@@ -378,6 +441,8 @@ function initStars() {
 document.querySelectorAll('.tag').forEach(function(tag) {
   tag.addEventListener('click', function() {
     this.classList.toggle('active');
+    const q = this.closest('.question');
+    if (q) q.classList.remove('error');
   });
 });
 
@@ -385,27 +450,92 @@ document.querySelectorAll('.tag').forEach(function(tag) {
 document.querySelectorAll('.chip').forEach(function(chip) {
   chip.addEventListener('click', function() {
     const name = this.dataset.name;
-    document.querySelectorAll('.chip[data-name="' + name + '"]').forEach(function(c) {
-      c.classList.remove('active');
-    });
+    document.querySelectorAll('.chip[data-name="' + name + '"]').forEach(function(c) { c.classList.remove('active'); });
     this.classList.add('active');
+    const q = this.closest('.question');
+    if (q) q.classList.remove('error');
+    const block = this.closest('.dim-block');
+    if (block) block.classList.remove('error');
   });
 });
+
+// 必填验证
+function validateForm() {
+  const errors = [];
+  const errorBar = document.getElementById('errorBar');
+  document.querySelectorAll('.question.error, .dim-block.error, .rating-row.error').forEach(function(el) { el.classList.remove('error'); });
+  errorBar.classList.remove('show');
+
+  const requiredSingles = [
+    { name: 'business_line', label: '业务线' }, { name: 'role', label: '角色' },
+    { name: 'tenure', label: '工龄' }, { name: 'collab_mode', label: '协作模式' },
+    { name: 'boundary', label: '权责划分' }, { name: 'task_assign', label: '任务分配' },
+    { name: 'goal_align', label: '目标对齐' }, { name: 'problem_handle', label: '问题处理' },
+    { name: 'review_qa', label: '复盘答疑' }, { name: 'speak_up', label: '敢说敢问' }
+  ];
+  let firstErrorEl = null;
+  requiredSingles.forEach(function(item) {
+    const selected = document.querySelector('.chip.active[data-name="' + item.name + '"]');
+    if (!selected) {
+      errors.push(item.label);
+      const el = document.querySelector('[data-name="' + item.name + '"]');
+      if (el) {
+        if (el.classList.contains('dim-block')) el.classList.add('error');
+        else { const q = el.closest('.question'); if (q) q.classList.add('error'); }
+        if (!firstErrorEl) firstErrorEl = el;
+      }
+    }
+  });
+
+  const requiredRates = [
+    { inputName: 'rate_boundary', label: '权责评分' }, { inputName: 'rate_task', label: '任务评分' },
+    { inputName: 'rate_goal', label: '目标评分' }, { inputName: 'rate_problem', label: '问题评分' },
+    { inputName: 'rate_review', label: '复盘评分' }
+  ];
+  requiredRates.forEach(function(item) {
+    const input = document.querySelector('input[name="' + item.inputName + '"]');
+    if (!input || input.value === '0') {
+      errors.push(item.label);
+      const row = document.querySelector('.rating-row[data-rate-name="' + item.inputName + '"]');
+      if (row) {
+        row.classList.add('error');
+        const block = row.closest('.dim-block');
+        if (block) block.classList.add('error');
+        if (!firstErrorEl) firstErrorEl = row;
+      }
+    }
+  });
+
+  const requiredMultis = [
+    { name: 'team_issue', label: '团队问题', container: 'team_issues' },
+    { name: 'feeling', label: '个人状态', container: 'feelings' }
+  ];
+  requiredMultis.forEach(function(item) {
+    const selected = document.querySelectorAll('.tag.active[data-name="' + item.name + '"]').length;
+    if (selected === 0) {
+      errors.push(item.label);
+      const el = document.querySelector('[data-name="' + item.container + '"]');
+      if (el) { const q = el.closest('.question'); if (q) q.classList.add('error'); if (!firstErrorEl) firstErrorEl = el; }
+    }
+  });
+
+  if (errors.length > 0) {
+    errorBar.innerHTML = '<strong>还有 ' + errors.length + ' 道题没填：</strong><br>' + errors.join('、') + '<br>请补全后再提交';
+    errorBar.classList.add('show');
+    if (firstErrorEl) firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  return true;
+}
 
 // 提交
 document.getElementById('surveyForm').addEventListener('submit', async function(e) {
   e.preventDefault();
+  if (!validateForm()) return;
+
   const btn = this.querySelector('.submit-btn');
   btn.disabled = true;
   btn.textContent = '提交中...';
-
-  // 检查 CloudBase 是否就绪
-  if (!db) {
-    alert('数据库未初始化，请刷新页面重试\n如果多次失败，可能是公司网络拦截了腾讯 CDN');
-    btn.disabled = false;
-    btn.textContent = '✅ 提交反馈';
-    return;
-  }
 
   const formData = {
     business_line: document.querySelector('.chip.active[data-name="business_line"]')?.dataset.value || '',
@@ -424,24 +554,32 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
     rate_review: Number(document.querySelector('input[name="rate_review"]').value) || 0,
     speak_up: document.querySelector('.chip.active[data-name="speak_up"]')?.dataset.value || '',
     speak_up_reason: document.querySelector('textarea[name="speak_up_reason"]').value || '',
-    team_issues: Array.from(document.querySelectorAll('.tag.active[data-name="team_issue"]')).map(function(t) { return t.dataset.value; }),
+    team_issues: Array.from(document.querySelectorAll('.tag.active[data-name="team_issue"]')).map(function(t) { return t.dataset.value; }).join('、'),
     team_detail: document.querySelector('input[name="team_detail"]').value || '',
-    feelings: Array.from(document.querySelectorAll('.tag.active[data-name="feeling"]')).map(function(t) { return t.dataset.value; }),
+    feelings: Array.from(document.querySelectorAll('.tag.active[data-name="feeling"]')).map(function(t) { return t.dataset.value; }).join('、'),
     dev_ideas: document.querySelector('textarea[name="dev_ideas"]').value || '',
     submit_time: new Date().toLocaleString('zh-CN')
   };
 
   try {
-    await db.collection('surveys').add({ data: formData });
+    // 并行发送：飞书 webhook + 本地存储（可选）
+    const promises = [sendToFeishu(formData)];
+    if (ALSO_SAVE_LOCAL) {
+      const data = loadData();
+      data.push(formData);
+      saveData(data);
+    }
+    await Promise.all(promises);
 
     document.getElementById('successModal').style.display = 'flex';
     this.reset();
     document.querySelectorAll('.tag, .chip').forEach(function(el) { el.classList.remove('active'); });
     document.querySelectorAll('.star').forEach(function(s) { s.style.color = '#ddd'; });
     document.querySelectorAll('input[type="hidden"]').forEach(function(i) { i.value = '0'; });
+    document.getElementById('errorBar').classList.remove('show');
 
   } catch (err) {
-    alert('提交失败：' + err.message);
+    alert('提交失败：' + err.message + '\n\n请检查网络或联系管理员');
     console.error(err);
   } finally {
     btn.disabled = false;
@@ -449,7 +587,6 @@ document.getElementById('surveyForm').addEventListener('submit', async function(
   }
 });
 
-// 页面加载完成后初始化星星
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initStars);
 } else {
